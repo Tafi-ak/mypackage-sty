@@ -1,0 +1,261 @@
+% ==============================================================================
+%  tafiak.sty — Custom LaTeX Style for Handouts & Notes
+% ==============================================================================
+%  Author  : Abdullahil Kafi (tafiak)
+%  Website : https://tafiak.com
+%  Contact : kafi@tafiak.com
+%  License : MIT License (Copyright (c) 2026 Abdullahil Kafi)
+% ==============================================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tafiak}[2026/12/05 v1.0 Custom Math Olympiad Style]
+
+
+
+\usepackage[margin=3cm, top=2.9cm, bottom=3cm, headsep=4mm, footskip=9mm]{geometry}
+\usepackage{lipsum}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\KOMAoptions{parskip=half}
+\usepackage[headsepline=0.4pt]{scrlayer-scrpage}
+\clearpairofpagestyles
+\setkomafont{pageheadfoot}{\normalfont}
+\AtBeginDocument{%
+  \providecommand{\mystudent}{}%
+}
+\setkomafont{author}{\normalsize}
+\setkomafont{date}{\normalsize}
+\newcommand{\myauthor}{Abdullahil Kafi (tafiak)}
+\newcommand{\stuinfo}[2]{#1 \scalebox{0.7}{/} \href{mailto:#2}{\color{gray}#2}}
+\newcommand{\tafiakweb}{\href{https://tafiak.com}{https://tafiak.com}}
+\ihead{\slshape \@author\, -- \the\month.\the\day.\the\year}
+\ohead{\bfseries\@title}
+\ifoot{%
+  \if\relax\detokenize\expandafter{\mystudent}\relax\else
+    {\scriptsize\slshape Prepared exclusively for \mystudent}%
+  \fi
+}
+\cfoot[\pagemark]{}
+\ofoot{\pagemark}
+\usepackage{amsthm}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{asymptote}
+\usepackage{comment}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\tcbuselibrary{theorems}
+\usepackage{thmtools}
+\tcbset{
+  left=7pt,
+  before skip=15pt,
+  after skip=15pt,
+  parbox=false
+}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=RubineRed,
+    citecolor=blue,
+}
+\urlstyle{tt}
+
+\newtcbtheorem{theorem}{Theorem}%
+{colback=WildStrawberry!5,colframe=WildStrawberry!60!black, fonttitle=\bfseries\sffamily, left=7pt, right=7pt}{th}% theorem box
+
+\newtcbtheorem[use counter from=theorem]{lemma}{Lemma}%
+{colback=Blue!5,colframe=Blue!60!black, fonttitle=\bfseries\sffamily, left=7pt, right=7pt}{th}% lemma box
+
+\newtcbtheorem[use counter from=theorem]{corollary}{Corollary}%
+{colback=Apricot!5,colframe=Apricot!60!black, fonttitle=\bfseries\sffamily, left=7pt, right=7pt}{th}% corollary box
+
+\newtcbtheorem[use counter from=theorem]{example}{Example}%
+{colback=Green!5,colframe=Green!60!black, fonttitle=\bfseries\sffamily, left=7pt, right=7pt}{th}% example box
+
+\newtcbtheorem[use counter from=theorem]{statement}{Statement}%
+{colback=Yellow!5,colframe=Brown!60!black, fonttitle=\bfseries\sffamily, left=7pt, right=7pt}{th}% statement box
+
+\newtcbtheorem[use counter from=theorem]{pitfall}{Pitfall}%
+{colback=Orange!7,colframe=Orange!85!black, fonttitle=\bfseries\sffamily, left=7pt, right=7pt}{th}% pitfall box
+
+\newtcbtheorem[use counter from=theorem]{idea}{Idea}%
+{colback=SkyBlue!6,colframe=SkyBlue!45!black, fonttitle=\bfseries\sffamily, left=7pt, right=7pt}{th}% idea box
+
+\newtcbtheorem[use counter from=theorem]{trick}{Trick}%
+{colback=CarnationPink!8,colframe=CarnationPink!80!black, fonttitle=\bfseries\sffamily, left=7pt, right=7pt}{th}% trick box
+
+\newtcbtheorem[use counter from=theorem]{remark}{Remark}%
+{
+  attach title to upper,
+  after title={.\hspace{5pt}},
+  coltitle=black,
+  boxrule=0.6pt,
+  colback=Black!5,
+  colframe=Black!80,
+  fonttitle=\bfseries\sffamily,
+  left=7pt,
+  right=7pt
+}{th}% remark box
+
+\newtcbtheorem[use counter from=theorem]{claim}{Claim}%
+{
+  attach title to upper,
+  after title={.\hspace{5pt}},
+  coltitle=Plum!60!black,
+  boxrule=1.2pt,
+  colback=Plum!5,
+  colframe=Plum!60!black,
+  fonttitle=\bfseries\sffamily,
+  left=7pt,
+  right=7pt
+}{th}% claim box
+
+\newtcbtheorem[use counter from=theorem]{exercise}{Exercise}%
+{
+  frame empty,
+  boxrule=0pt,
+  left=7pt,
+  right=7pt,
+  fonttitle=\bfseries,
+  colback=blue!5,
+  coltitle=black,
+  attach title to upper,
+  after title={.\hspace{5pt}},
+}{th}% exercise box
+
+\newtcbtheorem[use counter from=theorem]{definition}{Definition}%
+{
+  frame empty,
+  boxrule=0pt,
+  left=-3pt,
+  right=-3pt,
+  top=-2pt,
+  bottom=-3pt,
+  before skip=20pt,
+  after skip=20pt,
+  fonttitle=\bfseries,
+  colback=white,
+  coltitle=black,
+  attach title to upper,
+  after title={.\hspace{5pt}},
+}{th}% definition box
+
+\newtcbtheorem{problem}{Problem}%
+{
+  frame empty,
+  boxrule=0pt,
+  left=-3pt,
+  right=-3pt,
+  top=-2pt,
+  bottom=-5pt,
+  before skip=20pt,
+  after skip=20pt,
+  fonttitle=\bfseries,
+  colback=white,
+  coltitle=black,
+  attach title to upper,
+  after title={.\hspace{5pt}},
+}{th}% problem box
+
+
+%%%%
+\declaretheoremstyle[
+    headfont=\bfseries\sffamily\color{black},
+    bodyfont=\normalfont,
+    spaceabove=8pt,
+    spacebelow=8pt,
+    headpunct={.},
+    postheadspace={0.5em}
+]{thmsolutionplain}
+
+\declaretheorem[
+    style=thmsolutionplain, qed,
+    name=Solution,
+    numbered=no
+]{solution}
+%%%% solution box
+
+% other stuffs
+\newcommand{\vocab}[1]{\textbf{\color{MidnightBlue}\sffamily #1}}
+\setlist[enumerate,1]{label=\textbf{(\alph*)}}
+\renewcommand{\@seccntformat}[1]{} % hides section numbering
+
+
+
+%%% for syllabus topic
+\newcommand{\topic}[2]{%
+  \vspace{4pt}
+  \begin{description}[
+      style=multiline, 
+      leftmargin=4.3cm, 
+      labelsep=.5cm, % col 1 = leftmar + labelsep
+  ]
+      \item[#1] #2
+  \end{description}
+  \vspace{4pt}
+}
+
+
+% for asymptote diagrams from evan.sty
+\begin{asydef}
+    defaultpen(fontsize(10pt));
+    size(6cm); // set a reasonable default
+    usepackage("amsmath");
+    usepackage("amssymb");
+    settings.tex="pdflatex";
+    settings.outformat="pdf";
+    // Replacement for olympiad+cse5 which is not standard
+    import geometry;
+    import texcolors;
+    // recalibrate fill and filldraw for conics
+    void filldraw(picture pic = currentpicture, conic g, pen fillpen=defaultpen, pen drawpen=defaultpen)
+      { filldraw(pic, (path) g, fillpen, drawpen); }
+    void fill(picture pic = currentpicture, conic g, pen p=defaultpen)
+      { filldraw(pic, (path) g, p); }
+    // some geometry
+    pair foot(pair P, pair A, pair B) { return foot(triangle(A,B,P).VC); }
+    pair centroid(pair A, pair B, pair C) { return (A+B+C)/3; }
+    // cse5 abbreviations
+    path CP(pair P, pair A) { return circle(P, abs(A-P)); }
+    path CR(pair P, real r) { return circle(P, r); }
+    pair IP(path p, path q) { return intersectionpoints(p,q)[0]; }
+    pair OP(path p, path q) { return intersectionpoints(p,q)[1]; }
+    path Line(pair A, pair B, real a=0.6, real b=a) { return (a*(A-B)+A)--(b*(B-A)+B); }
+    // cse5 more useful functions
+    picture CC() {
+      picture p=rotate(0)*currentpicture;
+      currentpicture.erase();
+      return p;
+    }
+    pair MP(Label s, pair A, pair B = plain.S, pen p = defaultpen) {
+      Label L = s;
+      L.s = "$"+s.s+"$";
+      label(L, A, B, p);
+      return A;
+    }
+    pair Drawing(Label s = "", pair A, pair B = plain.S, pen p = defaultpen) {
+      dot(MP(s, A, B, p), p);
+      return A;
+    }
+    path Drawing(path g, pen p = defaultpen, arrowbar ar = None) {
+      draw(g, p, ar);
+      return g;
+    }
+\end{asydef}
+
+
+% watermark
+\usepackage{fix-cm}
+\usepackage{draftwatermark}
+\SetWatermarkText{Personal Use Only}
+\SetWatermarkScale{.5}
+\SetWatermarkColor[gray]{0.97}
+\SetWatermarkAngle{45}
+
+
+% homework speech
+\newcommand{\hwspeech}{The problems are roughly sorted by difficulty. The source of these problems have been intentionally withheld at this stage, rather sources and corresponding hints can be found in the next section. If you need additional practice problems or require more specific hints, please feel free to reach out via email\footnote{Email: \href{mailto:kafi@tafiak.com}{kafi@tafiak.com}} or discord\footnote{Discord username: \texttt{tafi\_ak}}.}
+
+
+\endinput
